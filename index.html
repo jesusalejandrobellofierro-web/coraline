@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tu tarjeta Coraline Spa</title><meta name="description" content="Tarjeta de sellos de Coraline Spa, Neiva"><meta name="theme-color" content="#0F3A33"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%2260%22 fill=%22%230F3A33%22/%3E%3Cpath d=%22M60 101V80M60 86C60 73 44 71 44 57M60 86C60 73 76 71 76 57M60 80V43%22 fill=%22none%22 stroke=%22%23E8977F%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Jost:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#0F3A33;color:#F6F1E7;font:18px/1.5 Jost,system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:26px 18px 44px}
+h1,h2{font:600 34px/1.08 Fraunces,Georgia,serif;margin:0;overflow-wrap:anywhere}h2{font-size:26px}p{margin:0}
+[hidden]{display:none!important}
+.marca{display:flex;align-items:center;gap:12px;font:600 21px Fraunces,Georgia,serif;margin-bottom:28px}
+.marca svg{width:46px;height:46px;border:2px solid;border-radius:50%;padding:7px}
+form{display:grid;gap:16px;margin-top:20px}
+label{font-weight:500}
+input:not([type=checkbox]),select{display:block;width:100%;min-height:54px;margin-top:6px;border:0;border-radius:12px;padding:10px 14px;background:#F6F1E7;color:#14201D;font:inherit;font-size:19px}
+.chk{display:flex;gap:12px;font-weight:400;font-size:16px;line-height:1.4}.chk input{width:26px;height:26px;flex:none;accent-color:#E8977F;margin:0}
+button,.btn{font:500 18px/1.2 Jost,sans-serif;min-height:54px;border-radius:27px;border:1.5px solid #f6f1e766;background:none;color:inherit;padding:10px 20px;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;width:100%}
+.pri{background:#E8977F;border-color:#E8977F;color:#14201D;font-weight:600}
+button:disabled{opacity:.55}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sellos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin:24px 0 20px}
+.sellos i{aspect-ratio:1;border-radius:50%;border:2px dashed #f6f1e770;display:grid;place-items:center;font:500 20px Fraunces,Georgia,serif;color:#f6f1e7b8}
+.sellos i.on{background:#E8977F;border:0;color:#0F3A33}.sellos svg{width:60%}
+.sellos i.nuevo{animation:p .6s cubic-bezier(.2,1.6,.4,1)}@keyframes p{from{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.acc{display:grid;gap:11px;margin-top:24px}
+.err{color:#FFC3B1;font-weight:600}.err:empty{display:none}
+.caja{background:#17463D;border-radius:18px;padding:20px;margin-top:22px}.caja form{margin-top:12px}
+</style></head><body><main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rama" viewBox="24 26 72 80"><path d="M60 101V80M60 86C60 73 44 71 44 57M44 67C44 57 33 55 33 44M60 86C60 73 76 71 76 57M76 67C76 57 87 55 87 44M60 80C60 64 60 58 60 43M60 57C60 47 50 45 50 34M60 57C60 47 70 45 70 34" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></symbol></svg>
+<div class="marca"><svg aria-hidden="true"><use href="#rama"/></svg>Coraline Spa</div>
+<p id="carga" role="status">Abriendo tu tarjeta...</p>
+
+<section id="entrar" hidden><h1>Abre tu tarjeta de sellos</h1><p style="margin-top:10px">Cada masaje suma un sello. Al completarla ganas un premio.</p>
+<form id="fE" novalidate><label>Tu celular<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 000 0000"></label>
+<div id="nuevo" hidden style="display:grid;gap:16px"><p>Es tu primera vez. Completa estos datos y te damos la tarjeta.</p><label>Tu nombre<input id="nom" autocomplete="name" maxlength="60"></label>
+<label class="chk"><input type="checkbox" id="aut"><span>Acepto que Coraline Spa guarde mi nombre y mi celular para manejar mi tarjeta y escribirme por WhatsApp.</span></label></div>
+<p class="err" id="e1" role="alert"></p><button class="pri" id="bE">Ver mi tarjeta</button></form></section>
+
+<section id="tarj" hidden><h1 id="hola"></h1><div class="sellos" id="sellos" role="img"></div><p id="pie" role="status"></p>
+<div class="acc" id="acc"><button class="pri" id="bS">Poner el sello de hoy</button><button class="pri" id="bP">Usar mi premio</button><a class="btn" id="aA" target="_blank" rel="noopener">Invitar a un amigo</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/573219196508?text=Hola%20Coraline%2C%20quiero%20agendar%20un%20masaje.">Agendar un masaje</a><button id="bO" style="border:0;min-height:44px;font-size:16px;text-decoration:underline">No es mi tarjeta</button></div>
+<div class="caja" id="caja" hidden><h2 id="tC"></h2><p id="xC" style="margin-top:6px"></p><form id="fS" novalidate><label id="lS">Servicio<select id="ser"></select></label><label>Clave de la masajista<input id="pin" type="tel" inputmode="numeric" maxlength="8" autocomplete="off" style="-webkit-text-security:disc"></label><p class="err" id="e2" role="alert"></p><button class="pri" id="bC">Confirmar</button><button type="button" id="bX">Cancelar</button></form></div></section>
+</main><script>
+{
+const QS=new URLSearchParams(location.search),INI={url:location.origin+location.pathname.replace(/index\.html$/,''),c:QS.get('c')||'',ref:QS.get('ref')||''};
+const $=i=>document.getElementById(i),mem={get(){try{return localStorage.getItem('coraline')||''}catch{return''}},set(v){try{v?localStorage.setItem('coraline',v):localStorage.removeItem('coraline')}catch{}}};
+const api=async(op,a)=>{const k=new AbortController(),t=setTimeout(()=>k.abort(),30000);let r;try{r=await(await fetch("https://script.google.com/macros/s/AKfycbwzzRBtRTV0tD1pqwmb345xqIL9ePnxQH7IERIVOTjj6WiMr0oJS79FB2ZKCvkedsnG/exec",{method:"POST",body:JSON.stringify({op,a}),credentials:"omit",signal:k.signal})).json()}catch(x){throw new Error("No hay conexión. Intenta otra vez.")}finally{clearTimeout(t)}if(r.error)throw new Error(r.error);return r};
+let T=null,modo='',nuevo=false;
+const ver=i=>{for(const x of['carga','entrar','tarj'])$(x).hidden=x!==i};
+function pinta(r,antes){T=r;mem.set(r.c);const k=Math.min(r.sellos,r.meta),f=r.sellos>=r.meta;
+ $('hola').textContent='Hola, '+r.nombre;$('sellos').setAttribute('aria-label',k+' de '+r.meta+' sellos');
+ $('sellos').innerHTML=Array.from({length:r.meta},(_,i)=>i<k?'<i class="on'+(antes!==undefined&&i>=antes?' nuevo':'')+'"><svg viewBox="0 0 72 80" aria-hidden="true"><use href="#rama"/></svg></i>':'<i>'+(i+1)+'</i>').join('');
+ $('pie').textContent=f?'¡Completaste tu tarjeta! Ganaste '+r.premio+'.':'Llevas '+k+' de '+r.meta+' sellos. Al completarla ganas '+r.premio+'.'+(r.hoy?' El sello de hoy ya está puesto.':'');
+ $('bS').hidden=r.hoy||f;$('bP').hidden=!f;$('caja').hidden=true;$('acc').hidden=false;
+ $('aA').hidden=!r.cod;$('aA').href='https://wa.me/?text='+encodeURIComponent('Te recomiendo Coraline Spa, hacen masajes a domicilio en Neiva. Pide tu tarjeta de sellos aquí: '+INI.url+'?ref='+r.cod);
+ ver('tarj')}
+function abre(m){modo=m;$('tC').textContent=m==='sellar'?'Sello de hoy':'Usar el premio';$('xC').textContent='Pásale el celular a tu masajista para que escriba su clave.';$('lS').hidden=m!=='sellar';$('ser').replaceChildren(...T.servicios.map(s=>new Option(s,s)));$('pin').value='';$('e2').textContent='';$('caja').hidden=false;$('acc').hidden=true;$('caja').scrollIntoView({block:'nearest'})}
+$('bS').onclick=()=>abre('sellar');$('bP').onclick=()=>abre('canjear');$('bX').onclick=()=>{$('caja').hidden=true;$('acc').hidden=false};
+$('bO').onclick=()=>{mem.set('');T=null;$('tel').value='';prim(false);ver('entrar')};
+function prim(v){nuevo=v;$('nuevo').style.display=v?'grid':'none';$('nuevo').hidden=!v;$('bE').textContent=v?'Crear mi tarjeta':'Ver mi tarjeta'}
+$('tel').oninput=()=>{if(nuevo)prim(false)};
+async function con(b,e,f){const t=b.textContent;b.disabled=true;b.textContent='Un momento...';$(e).textContent='';const w=setTimeout(()=>{b.textContent='Está tardando un poco, no cierres la página...'},8000);try{await f()}catch(x){$(e).textContent=x.message}finally{clearTimeout(w);b.disabled=false;if(/^(Un momento|Está tardando)/.test(b.textContent))b.textContent=t}}
+$('fE').onsubmit=e=>{e.preventDefault();con($('bE'),'e1',async()=>{const tel=$('tel').value;if(nuevo)pinta(await api('registrar',{tel,nombre:$('nom').value,autoriza:$('aut').checked,ref:INI.ref}));else{const r=await api('tarjeta',{tel});if(r.nuevo){prim(true);$('nom').focus()}else pinta(r)}})};
+$('fS').onsubmit=e=>{e.preventDefault();con($('bC'),'e2',async()=>{const a=T.sellos,r=await api(modo,{c:T.c,pin:$('pin').value,servicio:$('ser').value});$('pin').value='';pinta(r,modo==='sellar'?a:undefined);scrollTo(0,0)})};
+prim(false);
+(async()=>{const c=INI.c||mem.get();if(c)try{const r=await api('tarjeta',{c});if(!r.nuevo)return pinta(r);mem.set('')}catch(x){$('e1').textContent=x.message}ver('entrar')})();
+}
+</script></body></html>
