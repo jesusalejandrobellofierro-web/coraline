@@ -1720,7 +1720,7 @@ body.vacio #izq{display:none}body.vacio main .wrap{grid-template-columns:minmax(
 <div class="carta"><div class="cab"><div><h2 id="cNom">Nombre del cliente</h2><p id="cTel"></p></div><svg aria-hidden="true"><use href="#rama"/></svg></div>
 <div class="sellos" id="sellos"></div><p class="pie" id="cPie"></p></div>
 <div id="ops">
-<div class="acc"><button class="pri" id="bSello">Poner sello</button><button class="pri" id="bPremio" hidden>Entregar premio</button><a class="btn" id="aWa" target="_blank" rel="noopener">Enviar por WhatsApp</a><button id="bImg">Ver imagen</button><button id="bEdit">Editar</button></div>
+<div class="acc"><button class="pri" id="bSello">Poner sello</button><button id="bQuita">Quitar sellos</button><button class="pri" id="bPremio" hidden>Entregar premio</button><a class="btn" id="aWa" target="_blank" rel="noopener">Enviar por WhatsApp</a><button id="bImg">Ver imagen</button><button id="bEdit">Editar</button></div>
 <p class="nota" id="cNota"></p>
 <div class="hist" id="hCom" hidden><h3>Sus comentarios</h3><ul class="com" id="lSus"></ul></div>
 <div class="hist"><h3>Historial</h3><ul id="hist"></ul></div>
@@ -1741,6 +1741,7 @@ dialog form{display:grid;gap:15px}
 #dQR svg{display:block;width:100%;max-width:340px;margin:0 auto 14px;background:#fff;border-radius:12px}
 #dImg img{display:block;width:100%;border-radius:12px;margin-bottom:14px}
 #dCom{width:min(680px,calc(100vw - 24px))}.com{list-style:none;margin:0;padding:0}.com li{border-top:1px solid var(--line);padding:14px 0}.hist .com li{display:block}.com li.no+li.no{margin-top:8px}.com li.no{background:var(--sel);margin-inline:-12px;padding-inline:12px;border-radius:10px;border-color:transparent}.com small{display:block;font-size:15px;color:var(--mute)}.com p{margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}.com .bt{display:flex;gap:8px;flex-wrap:wrap}.com .bt>*{min-height:44px;padding:4px 14px;font-size:16px}.com strong{font-weight:600;font-size:18px}
+#lQui label{border-top:1px solid var(--line);padding:12px 0;align-items:center}#lQui small{display:block;font-size:15px;color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:26px;padding:8px 10px 8px 20px;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);z-index:5}
 #toast button{min-height:44px;border-color:currentColor;padding:4px 16px}
 </style>
@@ -1760,6 +1761,8 @@ dialog form{display:grid;gap:15px}
 <div class="fin"><button type="button" data-x>Cancelar</button><button class="pri">Poner sello</button></div></form></dialog>
 
 <dialog id="dCom" aria-labelledby="tCom"><h2 id="tCom">Comentarios de clientes</h2><ul class="com" id="lCom"></ul><div class="fin"><button data-x>Cerrar</button></div></dialog>
+
+<dialog id="dQui" aria-labelledby="tQui"><h2 id="tQui">Quitar sellos</h2><p style="margin-bottom:12px">Marca los que quieres quitar a <b id="nQui"></b>.</p><form id="fQui"><div id="lQui"></div><div class="fin"><button type="button" data-x>Cancelar</button><button class="pri" id="bQui" disabled>Quitar</button></div></form></dialog>
 
 <dialog id="dCon" aria-labelledby="tCon"><h2 id="tCon"></h2><p id="xCon" style="margin-bottom:16px"></p><div class="fin"><button data-x>Cancelar</button><button class="pri" id="bCon"></button></div></dialog>
 
@@ -1841,14 +1844,14 @@ function pinta(){
  $('sellos').setAttribute('role','img');$('sellos').setAttribute('aria-label',k+' de '+cfg.meta+' sellos');
  $('cPie').textContent=s.n>=cfg.meta?'Tarjeta completa: ganó '+cfg.premio+(s.n>cfg.meta?`. Le quedan ${s.n-cfg.meta} para la siguiente.`:'.'):`Al completar ${cfg.meta} sellos gana ${cfg.premio}.`;
  if(!c)return;
- $('bPremio').hidden=!s.listo;$('bSello').classList.toggle('pri',!s.listo);
+ $('bPremio').hidden=!s.listo;$('bQuita').disabled=!s.n||!ok;$('bSello').classList.toggle('pri',!s.listo);
  $('aWa').hidden=!c.autoriza;if(c.autoriza)$('aWa').href=wa(c,s);
  $('aWa').textContent=s.listo?'Avisar del premio':s.lejos?'Invitar a volver':'Enviar por WhatsApp';
  const inv=cli.get(c.invito);
  $('cNota').textContent=[!c.autoriza&&'Falta que acepte recibir mensajes. Cuando lo haga, márcalo en Editar.',s.u&&'Última visita: '+hace(s.d)+'.',c.aviso&&'Le escribiste para que volviera '+hace(s.av)+'.',inv&&'Vino por invitación de '+inv.nombre+'.'].filter(Boolean).join(' ');
  $('hist').innerHTML=s.e.map(v=>`<li><span>${esc(v.tipo==='premio'?'Premio entregado':v.tipo==='amigo'?'Sello extra por traer a '+(v.quien||'un amigo'):v.servicio||'Masaje')}<small>${esc(fecha(v.f))}${v.por?', con '+esc(v.por):''}</small></span><button data-q="${esc(v.id)}">Quitar</button></li>`).join('')||'<li>Aún no tiene sellos.</li>';
 }
-function estado(){for(const b of['bNuevo','bNuevo2','bSello','bPremio','bEdit','bAj','bCom'])$(b).disabled=!ok}
+function estado(){for(const b of['bNuevo','bNuevo2','bSello','bQuita','bPremio','bEdit','bAj','bCom'])$(b).disabled=!ok}
 
 /* acciones */
 $('bCom').onclick=()=>$('dCom').showModal();
@@ -1856,10 +1859,18 @@ $('lCom').onclick=$('lSus').onclick=e=>{const b=e.target.closest('[data-a]');if(
  const pone=v=>escribe('clientes/'+id,d=>d.update({comentarios:{[k]:v}})).catch(falla);
  if(b.dataset.a==='leer')pone({leido:!m.leido});else if(b.dataset.a==='ver'){sel=id;filt='todos';$('q').value='';document.body.classList.add('det');$('dCom').close();pinta();scrollTo(0,0)}
  else confirma('¿Borrar este comentario?','No se puede recuperar.','Borrar',()=>pone(null))};
-function quita(id,vs){const c=cli.get(id);if(!c)return;vs=[].concat(vs);
- const v=vs.map(x=>c.visitas?.[x]).find(x=>x?.tipo==='visita');escribe('clientes/'+id,d=>d.update({visitas:Object.fromEntries(vs.map(x=>[x,null]))})).catch(falla);
- /* si se quita la única visita de un invitado, su amigo pierde el sello extra */
- if(v?.tipo==='visita'&&c.invito&&!ents(c).some(x=>!vs.includes(x.id)&&x.tipo==='visita')){const a=cli.get(c.invito);if(a?.visitas?.['amigo-'+id])escribe('clientes/'+c.invito,d=>d.update({visitas:{['amigo-'+id]:null}})).catch(falla)}}
+function quita(id,vs){const c=cli.get(id);if(!c)return()=>{};vs=[].concat(vs);
+ const viejos=Object.fromEntries(vs.filter(x=>c.visitas?.[x]).map(x=>[x,{...c.visitas[x]}])),pone=(i,v)=>escribe('clientes/'+i,d=>d.update({visitas:v})).catch(falla);
+ pone(id,Object.fromEntries(vs.map(x=>[x,null])));
+ /* sin ninguna visita, quien lo recomendó pierde el sello extra */
+ let am=null;const k='amigo-'+id,a=c.invito&&cli.get(c.invito);
+ if(a?.visitas?.[k]&&Object.values(viejos).some(v=>v.tipo==='visita')&&!ents(c).some(x=>!vs.includes(x.id)&&x.tipo==='visita')){am={...a.visitas[k]};pone(c.invito,{[k]:null})}
+ return()=>{pone(id,viejos);if(am)pone(c.invito,{[k]:am})}}
+$('bQuita').onclick=()=>{const c=cli.get(sel),s=est(c);$('nQui').textContent=c.nombre;$('lQui').innerHTML=s.e.filter(v=>v.tipo!=='premio').slice(0,s.n).map(v=>`<label class="chk"><input type="checkbox" value="${esc(v.id)}"><span>${esc(v.tipo==='amigo'?'Sello extra por traer a '+(v.quien||'un amigo'):v.servicio||'Masaje')}<small>${esc(fecha(v.f))}${v.por?', con '+esc(v.por):''}</small></span></label>`).join('');cuentaQ();$('dQui').showModal()};
+const marcados=()=>[...$('lQui').querySelectorAll('input:checked')].map(x=>x.value);
+function cuentaQ(){const n=marcados().length;$('bQui').disabled=!n;$('bQui').textContent=n?'Quitar '+n+(n===1?' sello':' sellos'):'Quitar'}
+$('lQui').onchange=cuentaQ;
+$('fQui').onsubmit=e=>{e.preventDefault();const id=sel,v=marcados(),c=cli.get(id);if(!v.length||!c)return;$('dQui').close();const vuelve=quita(id,v);toast((v.length===1?'Se quitó 1 sello a ':'Se quitaron '+v.length+' sellos a ')+c.nombre,vuelve)};
 async function pon(id,servicio,f,can){const c=cli.get(id),vid=Array.from({length:can},uid),primera=!ents(c).some(v=>v.tipo==='visita');nuevoId=id;
  try{await escribe('clientes/'+id,d=>d.update({visitas:Object.fromEntries(vid.map((x,i)=>[x,{tipo:'visita',servicio,f,t:Date.now()+i}]))}));
   let m=(can===1?'Sello puesto a ':can+' sellos puestos a ')+c.nombre;
@@ -1870,7 +1881,7 @@ function confirma(t,x,b,fn){$('tCon').textContent=t;$('xCon').textContent=x;$('b
 $('bCon').onclick=()=>{$('dCon').close();conFn?.()};
 $('bPremio').onclick=()=>{const id=sel,c=cli.get(id);confirma('¿Entregar el premio?',`${c.nombre} usa ${cfg.meta} sellos y recibe ${cfg.premio}.`,'Entregar premio',()=>{const vid=uid();escribe('clientes/'+id,d=>d.update({visitas:{[vid]:{tipo:'premio',costo:cfg.meta,f:hoy(),t:Date.now()}}})).then(()=>toast('Premio entregado a '+c.nombre,()=>quita(id,vid)),falla)})};
 $('aWa').onclick=()=>{const id=sel,c=cli.get(id),s=est(c);if(s.lejos&&!s.listo)setTimeout(()=>escribe('clientes/'+id,d=>d.update({aviso:hoy()})).catch(falla),400)};
-$('hist').onclick=e=>{const q=e.target.closest('[data-q]')?.dataset.q;if(!q||!ok)return;const id=sel,v=cli.get(id).visitas[q];quita(id,q);toast('Se quitó del historial',()=>escribe('clientes/'+id,d=>d.update({visitas:{[q]:{...v}}})).catch(falla))};
+$('hist').onclick=e=>{const q=e.target.closest('[data-q]')?.dataset.q;if(!q||!ok)return;const vuelve=quita(sel,q);toast('Se quitó del historial',vuelve)};
 $('lista').onclick=e=>{const b=e.target.closest('[data-id]');if(b){sel=b.dataset.id;document.body.classList.add('det');pinta();if(innerWidth<=820)scrollTo(0,0)}};
 $('filtros').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;pinta();$('filtros').querySelector(`[data-f=${filt}]`).focus()}};
 $('q').oninput=pinta;$('volver').onclick=()=>{document.body.classList.remove('det');pinta()};
