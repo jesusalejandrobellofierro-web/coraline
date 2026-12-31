@@ -1654,14 +1654,14 @@ header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header .logo{width:46px;height:46px;border:2px solid;border-radius:50%;padding:7px;flex:none}
 header h1{font-size:clamp(25px,3.4vw,34px)}
 header div>p{font-size:15px;opacity:.85}
-header nav{margin-left:auto;display:flex;gap:8px}
+header nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}header button.hay{background:var(--marfil);color:#0F3A33;border-color:var(--marfil)}
 header button{border-color:#ffffff55}
-@media(max-width:620px){header nav{width:100%}header nav button{flex:auto;padding-inline:12px;font-size:16px;white-space:nowrap}}
+@media(max-width:620px){header nav{width:100%}header nav button{flex:1 1 40%;padding-inline:12px;font-size:16px;white-space:nowrap}}
 </style>
 <header class="gut"><div class="wrap">
 <svg class="logo" aria-hidden="true"><use href="#rama"/></svg>
 <div><h1>Tarjeta de sellos</h1><p>Coraline Spa, Neiva</p></div>
-<nav><button id="bQR">Mostrar QR</button><button id="bAj">Ajustes</button><button id="bNuevo" class="pri" style="border-color:var(--sello);background:var(--sello);color:#1B0F0B">Nuevo cliente</button></nav>
+<nav><button id="bCom">Comentarios</button><button id="bQR">Mostrar QR</button><button id="bAj">Ajustes</button><button id="bNuevo" class="pri" style="border-color:var(--sello);background:var(--sello);color:#1B0F0B">Nuevo cliente</button></nav>
 </div></header>
 <p id="aviso" class="gut" role="status" style="background:var(--sel);padding-block:10px">Conectando con tus datos...</p>
 
@@ -1672,11 +1672,13 @@ main .wrap{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:
 .filtros button{min-height:44px;padding:6px 14px;font-size:16px}
 .filtros [aria-pressed=true]{background:var(--marea);color:var(--marfil);border-color:var(--marea)}
 #lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-#lista button{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:13px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;text-align:left;justify-content:stretch}
+#lista li{display:flex;align-items:center;border-bottom:1px solid var(--line)}#lista li.act{background:var(--sel)}#lista .wa{flex:none;min-height:44px;padding:4px 14px;margin:0 8px 0 4px;font-size:15px;background:var(--marea);color:var(--marfil);border-color:var(--marea)}
+#lista button{flex:1;border:0;border-radius:0;padding:13px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 12px;text-align:left;justify-content:stretch}
 #lista button:hover,#lista [aria-current=true]{background:var(--sel)}
 #lista b{font-weight:600;font-size:18px;overflow-wrap:anywhere}
 #lista .n{font:600 20px Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}
 #lista small{font-size:15px;color:var(--mute);grid-column:1/-1}
+#lista small.t{color:var(--ink);font-size:16px}
 #lista small.ya{color:var(--coral);font-weight:600}
 #nada{padding:18px 4px;color:var(--mute)}
 #volver{display:none;margin-bottom:12px}
@@ -1720,6 +1722,7 @@ body.vacio #izq{display:none}body.vacio main .wrap{grid-template-columns:minmax(
 <div id="ops">
 <div class="acc"><button class="pri" id="bSello">Poner sello</button><button class="pri" id="bPremio" hidden>Entregar premio</button><a class="btn" id="aWa" target="_blank" rel="noopener">Enviar por WhatsApp</a><button id="bImg">Ver imagen</button><button id="bEdit">Editar</button></div>
 <p class="nota" id="cNota"></p>
+<div class="hist" id="hCom" hidden><h3>Sus comentarios</h3><ul class="com" id="lSus"></ul></div>
 <div class="hist"><h3>Historial</h3><ul id="hist"></ul></div>
 </div>
 <div class="acc" id="opsV" hidden><button class="pri" id="bNuevo2">Nuevo cliente</button></div>
@@ -1737,6 +1740,7 @@ dialog form{display:grid;gap:15px}
 .err:empty{display:none}
 #dQR svg{display:block;width:100%;max-width:340px;margin:0 auto 14px;background:#fff;border-radius:12px}
 #dImg img{display:block;width:100%;border-radius:12px;margin-bottom:14px}
+#dCom{width:min(680px,calc(100vw - 24px))}.com{list-style:none;margin:0;padding:0}.com li{border-top:1px solid var(--line);padding:14px 0}.hist .com li{display:block}.com li.no+li.no{margin-top:8px}.com li.no{background:var(--sel);margin-inline:-12px;padding-inline:12px;border-radius:10px;border-color:transparent}.com small{display:block;font-size:15px;color:var(--mute)}.com p{margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}.com .bt{display:flex;gap:8px;flex-wrap:wrap}.com .bt>*{min-height:44px;padding:4px 14px;font-size:16px}.com strong{font-weight:600;font-size:18px}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:26px;padding:8px 10px 8px 20px;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);z-index:5}
 #toast button{min-height:44px;border-color:currentColor;padding:4px 16px}
 </style>
@@ -1750,9 +1754,12 @@ dialog form{display:grid;gap:15px}
 
 <dialog id="dSel" aria-labelledby="tSel"><h2 id="tSel">Poner sello</h2><form id="fSel">
 <label>Servicio<select id="fSer"></select></label>
+<label>Cuántos masajes<input id="fCan" type="number" min="1" max="8" inputmode="numeric"></label>
 <label>Fecha<input type="date" id="fFec"></label>
 <p class="err" id="eSel" role="alert"></p>
 <div class="fin"><button type="button" data-x>Cancelar</button><button class="pri">Poner sello</button></div></form></dialog>
+
+<dialog id="dCom" aria-labelledby="tCom"><h2 id="tCom">Comentarios de clientes</h2><ul class="com" id="lCom"></ul><div class="fin"><button data-x>Cerrar</button></div></dialog>
 
 <dialog id="dCon" aria-labelledby="tCon"><h2 id="tCon"></h2><p id="xCon" style="margin-bottom:16px"></p><div class="fin"><button data-x>Cancelar</button><button class="pri" id="bCon"></button></div></dialog>
 
@@ -1808,19 +1815,25 @@ function aviso(t){$('aviso').textContent=t||'';$('aviso').hidden=!t}
 function toast(t,fn){clearTimeout(tT);undo=fn;$('toast').firstElementChild.textContent=t;$('toast').lastElementChild.hidden=!fn;$('toast').hidden=false;tT=setTimeout(()=>$('toast').hidden=true,8000)}
 $('toast').lastElementChild.onclick=()=>{$('toast').hidden=true;undo?.()};
 
+const coms=()=>[...cli].flatMap(([id,c])=>Object.entries(c.comentarios||{}).filter(([,m])=>m&&m.x).map(([k,m])=>({id,c,k,...m}))).sort((a,b)=>(b.t||0)-(a.t||0));
+function comLi(m,solo){const h=ents(m.c).filter(v=>v.tipo==='visita'&&v.f===m.f),por=[...new Set(h.map(v=>v.por).filter(Boolean))].join(' y '),hr=new Date(m.t).toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});
+ const w='https://wa.me/'+m.c.tel+'?text='+encodeURIComponent('Hola '+m.c.nombre.trim().split(/\s+/)[0]+', leímos tu comentario en la tarjeta de Coraline Spa. ');
+ return `<li class="${m.leido?'':'no'}">${solo?'':`<strong>${esc(m.c.nombre)}</strong>`}<small>${esc(fecha(m.f))}, ${esc(hr)}${m.leido?'':', sin leer'}${h.length?'. Ese día: '+esc([...new Set(h.map(v=>v.servicio))].join(', '))+(por?' con '+esc(por):''):''}</small><p>${esc(m.x)}</p><div class="bt" data-id="${esc(m.id)}" data-k="${esc(m.k)}">${m.c.autoriza?`<a class="btn" target="_blank" rel="noopener" href="${esc(w)}">Responder por WhatsApp</a>`:''}<button data-a="leer">${m.leido?'Marcar sin leer':'Marcar como leído'}</button>${solo?'':'<button data-a="ver">Ver cliente</button>'}<button data-a="borrar">Borrar</button></div></li>`}
+function pintaCom(){const l=coms(),n=l.filter(m=>!m.leido).length;$('bCom').textContent='Comentarios'+(n?' ('+n+')':'');$('bCom').classList.toggle('hay',n>0);$('lCom').innerHTML=l.map(m=>comLi(m)).join('')||'<li>Todavía no hay comentarios. Cuando un cliente deje uno en su tarjeta, sale aquí.</li>';
+ const s=l.filter(m=>m.id===sel);$('hCom').hidden=!s.length;$('lSus').innerHTML=s.map(m=>comLi(m,true)).join('')}
 function pinta(){
  if(quiero&&cli.has(quiero)){sel=quiero;quiero=null;document.body.classList.add('det')}
  const all=[...cli].map(([id,c])=>({id,c,s:est(c)})),q=llano($('q').value.trim()),qd=q.replace(/\D/g,'');
  const F={todos:['Todos',()=>true],listos:['Con premio',x=>x.s.listo],lejos:['Sin volver',x=>x.s.lejos]};
  $('filtros').innerHTML=Object.entries(F).map(([k,[t,f]])=>`<button data-f="${k}" aria-pressed="${k===filt}">${t} ${all.filter(f).length}</button>`).join('');
  const v=all.filter(F[filt][1]).filter(x=>!q||llano(x.c.nombre).includes(q)||(qd.length>2&&x.c.tel.includes(qd))).sort((a,b)=>filt==='lejos'?b.s.d-a.s.d:a.c.nombre.localeCompare(b.c.nombre,'es'));
- $('lista').innerHTML=v.map(({id,c,s})=>`<li><button data-id="${esc(id)}" aria-current="${id===sel}"><b>${esc(c.nombre)}</b><span class="n">${s.n}/${cfg.meta}</span><small class="${s.listo?'ya':''}">${s.listo?'Ya ganó su premio':s.u?'Última visita: '+hace(s.d):'Todavía sin visitas'}</small></button></li>`).join('');
+ $('lista').innerHTML=v.map(({id,c,s})=>`<li class="${id===sel?'act':''}"><button data-id="${esc(id)}" aria-current="${id===sel}"><b>${esc(c.nombre)}</b><span class="n">${s.n}/${cfg.meta}</span><small class="t">${esc(verTel(c.tel))}</small><small class="${s.listo?'ya':''}">${s.listo?'Ya ganó su premio':s.u?'Última visita: '+hace(s.d):'Todavía sin visitas'}</small></button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${esc(c.tel)}" aria-label="Abrir el WhatsApp de ${esc(c.nombre)}">WhatsApp</a></li>`).join('');
  $('nada').hidden=!!v.length;$('nada').textContent=q?'Nadie coincide con esa búsqueda.':filt==='listos'?'Nadie ha completado la tarjeta todavía.':filt==='lejos'?`Nadie lleva ${cfg.dias} días o más sin volver.`:'';
  if(sel&&!cli.has(sel)){sel=null;document.body.classList.remove('det')}
  if(!sel&&all.length&&innerWidth>820)sel=v[0]?.id||all[0].id;
  const vac=ok&&!all.length;document.body.classList.toggle('vacio',!all.length);
  $('vac').hidden=!vac;$('opsV').hidden=!vac;
- const c=cli.get(sel);$('ops').hidden=!c;
+ pintaCom();const c=cli.get(sel);$('ops').hidden=!c;
  const s=c?est(c):{n:0,e:[]};
  $('cNom').textContent=c?c.nombre:'Nombre del cliente';$('cTel').textContent=c?verTel(c.tel):'';
  const k=Math.min(s.n,cfg.meta);
@@ -1835,16 +1848,21 @@ function pinta(){
  $('cNota').textContent=[!c.autoriza&&'Falta que acepte recibir mensajes. Cuando lo haga, márcalo en Editar.',s.u&&'Última visita: '+hace(s.d)+'.',c.aviso&&'Le escribiste para que volviera '+hace(s.av)+'.',inv&&'Vino por invitación de '+inv.nombre+'.'].filter(Boolean).join(' ');
  $('hist').innerHTML=s.e.map(v=>`<li><span>${esc(v.tipo==='premio'?'Premio entregado':v.tipo==='amigo'?'Sello extra por traer a '+(v.quien||'un amigo'):v.servicio||'Masaje')}<small>${esc(fecha(v.f))}${v.por?', con '+esc(v.por):''}</small></span><button data-q="${esc(v.id)}">Quitar</button></li>`).join('')||'<li>Aún no tiene sellos.</li>';
 }
-function estado(){for(const b of['bNuevo','bNuevo2','bSello','bPremio','bEdit','bAj'])$(b).disabled=!ok}
+function estado(){for(const b of['bNuevo','bNuevo2','bSello','bPremio','bEdit','bAj','bCom'])$(b).disabled=!ok}
 
 /* acciones */
-function quita(id,vid){const c=cli.get(id);if(!c)return;
- const v=c.visitas?.[vid];escribe('clientes/'+id,d=>d.update({visitas:{[vid]:null}})).catch(falla);
+$('bCom').onclick=()=>$('dCom').showModal();
+$('lCom').onclick=$('lSus').onclick=e=>{const b=e.target.closest('[data-a]');if(!b||!ok)return;const{id,k}=b.parentElement.dataset,m=cli.get(id)?.comentarios?.[k];if(!m)return;
+ const pone=v=>escribe('clientes/'+id,d=>d.update({comentarios:{[k]:v}})).catch(falla);
+ if(b.dataset.a==='leer')pone({leido:!m.leido});else if(b.dataset.a==='ver'){sel=id;filt='todos';$('q').value='';document.body.classList.add('det');$('dCom').close();pinta();scrollTo(0,0)}
+ else confirma('¿Borrar este comentario?','No se puede recuperar.','Borrar',()=>pone(null))};
+function quita(id,vs){const c=cli.get(id);if(!c)return;vs=[].concat(vs);
+ const v=vs.map(x=>c.visitas?.[x]).find(x=>x?.tipo==='visita');escribe('clientes/'+id,d=>d.update({visitas:Object.fromEntries(vs.map(x=>[x,null]))})).catch(falla);
  /* si se quita la única visita de un invitado, su amigo pierde el sello extra */
- if(v?.tipo==='visita'&&c.invito&&!ents(c).some(x=>x.id!==vid&&x.tipo==='visita')){const a=cli.get(c.invito);if(a?.visitas?.['amigo-'+id])escribe('clientes/'+c.invito,d=>d.update({visitas:{['amigo-'+id]:null}})).catch(falla)}}
-async function pon(id,servicio,f){const c=cli.get(id),vid=uid(),primera=!ents(c).some(v=>v.tipo==='visita');nuevoId=id;
- try{await escribe('clientes/'+id,d=>d.update({visitas:{[vid]:{tipo:'visita',servicio,f,t:Date.now()}}}));
-  let m='Sello puesto a '+c.nombre;
+ if(v?.tipo==='visita'&&c.invito&&!ents(c).some(x=>!vs.includes(x.id)&&x.tipo==='visita')){const a=cli.get(c.invito);if(a?.visitas?.['amigo-'+id])escribe('clientes/'+c.invito,d=>d.update({visitas:{['amigo-'+id]:null}})).catch(falla)}}
+async function pon(id,servicio,f,can){const c=cli.get(id),vid=Array.from({length:can},uid),primera=!ents(c).some(v=>v.tipo==='visita');nuevoId=id;
+ try{await escribe('clientes/'+id,d=>d.update({visitas:Object.fromEntries(vid.map((x,i)=>[x,{tipo:'visita',servicio,f,t:Date.now()+i}]))}));
+  let m=(can===1?'Sello puesto a ':can+' sellos puestos a ')+c.nombre;
   const a=c.invito&&cli.get(c.invito);
   if(primera&&a&&!a.visitas?.['amigo-'+id]){await escribe('clientes/'+c.invito,d=>d.update({visitas:{['amigo-'+id]:{tipo:'amigo',quien:c.nombre,f,t:Date.now()}}}));m+=' y uno extra a '+a.nombre}
   toast(m,()=>quita(id,vid))}catch(e){falla(e)}}
@@ -1869,8 +1887,8 @@ $('fCli').onsubmit=async e=>{e.preventDefault();const nombre=$('fNom').value.tri
  if(!editId){filt='todos';$('q').value=''}
  quiero=id;$('dCli').close();p.then(pinta,falla)};
 $('bBorrar').onclick=()=>{const id=editId,c=cli.get(id);$('dCli').close();confirma('¿Eliminar a '+c.nombre+'?','Se borran su tarjeta y su historial. No se puede recuperar.','Eliminar',()=>{escribe('clientes/'+id,d=>d.delete()).then(()=>toast(c.nombre+' fue eliminado'),falla)})};
-$('bSello').onclick=()=>{let u='';try{u=localStorage.getItem('serv')||''}catch{}$('fSer').innerHTML=cfg.servicios.map(s=>`<option>${esc(s)}</option>`).join('');if(cfg.servicios.includes(u))$('fSer').value=u;$('fFec').value=$('fFec').max=hoy();$('eSel').textContent='';$('dSel').showModal()};
-$('fSel').onsubmit=e=>{e.preventDefault();const f=$('fFec').value;if(!f||f>hoy()){$('eSel').textContent='Elige una fecha de hoy o anterior.';return}try{localStorage.setItem('serv',$('fSer').value)}catch{}$('dSel').close();pon(sel,$('fSer').value,f)};
+$('bSello').onclick=()=>{let u='';try{u=localStorage.getItem('serv')||''}catch{}$('fSer').innerHTML=cfg.servicios.map(s=>`<option>${esc(s)}</option>`).join('');if(cfg.servicios.includes(u))$('fSer').value=u;$('fCan').value=1;$('fFec').value=$('fFec').max=hoy();$('eSel').textContent='';$('dSel').showModal()};
+$('fSel').onsubmit=e=>{e.preventDefault();const f=$('fFec').value;if(!f||f>hoy()){$('eSel').textContent='Elige una fecha de hoy o anterior.';return}const can=+$('fCan').value;if(!(Number.isInteger(can)&&can>=1&&can<=8)){$('eSel').textContent='Los masajes deben ser entre 1 y 8.';return}try{localStorage.setItem('serv',$('fSer').value)}catch{}$('dSel').close();pon(sel,$('fSer').value,f,can)};
 const RP='M60 101V80M60 86C60 73 44 71 44 57M44 67C44 57 33 55 33 44M60 86C60 73 76 71 76 57M76 67C76 57 87 55 87 44M60 80C60 64 60 58 60 43M60 57C60 47 50 45 50 34M60 57C60 47 70 45 70 34';
 function qr(){const q=qrcode(0,'M');q.addData(INI.url);q.make();return q}
 $('bQR').onclick=()=>{const q=qr(),n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+='M'+x+' '+y+'h1v1h-1z';$('qrG').innerHTML=`<svg viewBox="-4 -4 ${n+8} ${n+8}" role="img" aria-label="Código QR de la tarjeta" shape-rendering="crispEdges"><path fill="#0F3A33" d="${d}"/></svg>`;$('dQR').showModal()};
@@ -1910,7 +1928,7 @@ $('bImg').onclick=async()=>{const c=cli.get(sel),s=est(c),k=Math.min(s.n,cfg.met
  $('bGImg').onclick=async()=>{try{await dl.save({filename:'Tarjeta '+c.nombre.replace(/[^\p{L}\d ]/gu,'')+'.png',data:imgBlob})}catch(e){if(e?.code!=='declined')$('eImg').textContent='No se pudo guardar desde aquí. Deja el dedo sobre la imagen o usa clic derecho.'}}};
 
 /* arranque */
-const CAMPOS=['q','fNom','fTel','fInv','fAut','fSer','fFec','jMeta','jPre','jDias','jPer','jSer','jM1','jM2','jM3'];let pend=null;
+const CAMPOS=['q','fNom','fTel','fInv','fAut','fSer','fCan','fFec','jMeta','jPre','jDias','jPer','jSer','jM1','jM2','jM3'];let pend=null;
 window.claude?.hot?.snapshot?.(()=>({sel,filt,editId,det:document.body.classList.contains('det'),dlg:['dCli','dSel','dAj','dQR'].find(i=>$(i).open)||'',v:Object.fromEntries(CAMPOS.map(i=>[i,$(i).type==='checkbox'?$(i).checked:$(i).value]))}));
 function repone(){if(!pend)return;const p=pend;pend=null;if(p.dlg){if(p.dlg==='dCli')abreCli(cli.has(p.editId)?p.editId:null);else if(p.dlg==='dSel'){if(cli.has(sel))$('bSello').onclick()}else if(p.dlg==='dAj')$('bAj').onclick();else $(p.dlg).showModal();for(const i of CAMPOS)if(p.v&&i in p.v)if($(i).type==='checkbox')$(i).checked=p.v[i];else $(i).value=p.v[i]}}
 async function start(d){d=d||{};if(d.sel){sel=d.sel;filt=d.filt||'todos';$('q').value=d.v?.q||'';if(d.det)document.body.classList.add('det')}if(d.dlg)pend=d;
